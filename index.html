@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Dev Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f7f6f3;
+    --bg3: #efefec;
+    --text: #37352f;
+    --text2: #787672;
+    --text3: #a8a29e;
+    --border: #e6e5e2;
+    --accent: #2f7df6;
+    --done-bg: #f0fdf4;
+    --done-text: #16a34a;
+
+    --html: #e67e22;
+    --css: #8b5cf6;
+    --git: #374151;
+    --react: #0ea5e9;
+    --ts: #1d4ed8;
+    --eco: #059669;
+    --portfolio: #d97706;
+    --job: #dc2626;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 0;
+  }
+
+  .cover {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #1e3a5f 100%);
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 60px 80px;
+  }
+
+  .icon-wrap {
+    margin-top: -30px;
+    position: relative;
+    z-index: 2;
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    color: var(--text2);
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  .progress-wrap {
+    background: var(--bg2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid var(--border);
+  }
+  .progress-info { flex: 1; }
+  .progress-label { font-size: 12px; color: var(--text2); margin-bottom: 6px; }
+  .progress-bar-bg { background: var(--bg3); border-radius: 4px; height: 6px; }
+  .progress-bar { background: var(--accent); border-radius: 4px; height: 6px; transition: width 0.4s; }
+  .progress-count { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text2); white-space: nowrap; }
+
+  .reset-btn {
+    font-size: 12px;
+    color: var(--text3);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .reset-btn:hover { color: var(--text); border-color: var(--text3); }
+
+  .phase {
+    margin-bottom: 32px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-header:hover { background: var(--bg2); }
+  .phase-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .phase-title { font-weight: 600; font-size: 15px; flex: 1; }
+  .phase-meta { font-size: 12px; color: var(--text2); font-family: 'JetBrains Mono', monospace; }
+  .phase-toggle { font-size: 12px; color: var(--text3); transition: transform 0.2s; }
+  .phase.collapsed .phase-toggle { transform: rotate(-90deg); }
+  .phase.collapsed .phase-body { display: none; }
+
+  .week-group { border-bottom: 1px solid var(--border); }
+  .week-group:last-child { border-bottom: none; }
+  .week-label-row {
+    padding: 8px 20px;
+    background: var(--bg2);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .task-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 20px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+    cursor: pointer;
+  }
+  .task-row:last-child { border-bottom: none; }
+  .task-row:hover { background: var(--bg2); }
+  .task-row.done { background: var(--done-bg); }
+  .task-row.done .task-text { color: var(--text3); text-decoration: line-through; }
+  .task-row.done .task-day { color: var(--done-text); }
+
+  .task-check {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    background: white;
+  }
+  .task-row.done .task-check {
+    background: var(--done-text);
+    border-color: var(--done-text);
+  }
+  .task-check svg { display: none; }
+  .task-row.done .task-check svg { display: block; }
+
+  .task-content { flex: 1; min-width: 0; }
+  .task-day {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text3);
+    margin-bottom: 1px;
+  }
+  .task-text { font-size: 13.5px; color: var(--text); }
+  .task-tag {
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 2px;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 0 20px 60px; }
+    h1 { font-size: 26px; }
+    .task-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover"></div>
+<div class="page">
+
+<div class="icon-wrap">💻</div>
+<h1>Frontend Dev Roadmap</h1>
+<p class="subtitle">Ежедневный трекер · HTML → CSS → Git → React → TypeScript → Portfolio → Job</p>
+
+<div class="progress-wrap">
+  <div class="progress-info">
+    <div class="progress-label">Общий прогресс</div>
+    <div class="progress-bar-bg"><div class="progress-bar" id="main-bar" style="width:0%"></div></div>
+  </div>
+  <div class="progress-count" id="main-count">0 / 0</div>
+  <button class="reset-btn" onclick="resetAll()">Сбросить</button>
+</div>
+
+<div id="phases"></div>
+
+</div>
+
+<script>
+const DATA = [
+  {
+    id: 'html',
+    title: 'HTML — основы разметки',
+    color: '#e67e22',
+    weeks: '4–6 нед.',
+    weeks_data: [
+      { label: 'Неделя 1 — структура HTML', tasks: [
+        'Установи VS Code, расширение Live Server, создай первый .html файл',
+        'Изучи базовые теги: html, head, body, h1–h6, p, br, hr',
+        'Разберись с атрибутами тегов: id, class, href, src, alt',
+        'Создай простую страницу "О себе" с заголовками и абзацами',
+        'Изучи семантические теги: header, nav, main, section, article, footer',
+        'Вёрстка страницы блога: шапка, 2 статьи, подвал — только HTML',
+        'Изучи теги форматирования: strong, em, code, pre, blockquote',
+      ]},
+      { label: 'Неделя 2 — формы и медиа', tasks: [
+        'Изучи теги ссылок и изображений: a, img, figure, figcaption',
+        'Изучи списки: ul, ol, li, dl, dt, dd',
+        'Изучи таблицы: table, tr, td, th, thead, tbody, colspan, rowspan',
+        'Изучи формы: form, input (text, email, password, checkbox, radio), button',
+        'Изучи дополнительные элементы форм: select, textarea, label, fieldset',
+        'Создай форму регистрации: email, пароль, дата рождения, кнопка отправки',
+        'Изучи медиа-теги: video, audio, iframe — встрой YouTube на страницу',
+      ]},
+      { label: 'Неделя 3 — семантика и доступность', tasks: [
+        'Разберись с мета-тегами: charset, viewport, description, og-tags',
+        'Изучи доступность: alt у изображений, label у инпутов, роли aria',
+        'Проверь свой HTML через W3C Validator — исправь все ошибки',
+        'Изучи атрибуты доступности: aria-label, aria-hidden, tabindex, role',
+        'Практика: разметь страницу интернет-магазина (только HTML, без стилей)',
+        'Разбери структуру реального сайта через DevTools → Elements',
+        'Мини-проект: сверстай CV/резюме в HTML без стилей — структура важна',
+      ]},
+    ]
+  },
+  {
+    id: 'css',
+    title: 'CSS — стилизация и раскладка',
+    color: '#8b5cf6',
+    weeks: '5–7 нед.',
+    weeks_data: [
+      { label: 'Неделя 4 — основы CSS', tasks: [
+        'Подключи CSS к HTML (style, link, inline). Изучи синтаксис правил',
+        'Изучи селекторы: тег, класс, id, потомок, дочерний, атрибут',
+        'Изучи каскад и специфичность — почему один стиль перебивает другой',
+        'Изучи блочную модель (box model): width, height, margin, padding, border',
+        'Разберись с box-sizing: border-box — включи глобально, используй всегда',
+        'Изучи цвета: hex, rgb, rgba, hsl, именованные цвета',
+        'Изучи единицы: px, em, rem, %, vh, vw — когда что применять',
+      ]},
+      { label: 'Неделя 5 — типографика и display', tasks: [
+        'Изучи свойства текста: font-family, font-size, font-weight, line-height',
+        'Подключи Google Fonts к проекту, выбери красивую пару шрифтов',
+        'Изучи display: block, inline, inline-block, none — различия с примерами',
+        'Изучи позиционирование: position relative, absolute, fixed, sticky',
+        'Практика: сделай "прилипающую" шапку сайта через position sticky',
+        'Изучи z-index — управление слоями элементов',
+        'Стилизуй своё HTML-резюме: цвета, шрифты, отступы, без layout',
+      ]},
+      { label: 'Неделя 6 — Flexbox', tasks: [
+        'Изучи Flexbox: display flex, flex-direction, flex-wrap',
+        'Разберись с justify-content: center, space-between, space-around, flex-end',
+        'Разберись с align-items и align-self: stretch, center, baseline',
+        'Изучи свойства дочерних элементов: flex-grow, flex-shrink, flex-basis',
+        'Сыграй в Flexbox Froggy (flexboxfroggy.com) — пройди все 24 уровня',
+        'Практика: сверстай горизонтальную навигацию на Flexbox',
+        'Практика: сделай карточки товаров в ряд с Flexbox + gap',
+      ]},
+      { label: 'Неделя 7 — CSS Grid и адаптивность', tasks: [
+        'Изучи CSS Grid: display grid, grid-template-columns, grid-template-rows',
+        'Изучи fr, auto, minmax(), repeat(), auto-fill, auto-fit',
+        'Изучи grid-area и grid-template-areas — именованные зоны сетки',
+        'Сыграй в Grid Garden (cssgridgarden.com) — пройди все уровни',
+        'Изучи media queries: @media, breakpoints, mobile-first подход',
+        'Практика: сделай адаптивную сетку карточек (3 → 2 → 1 колонка)',
+        'Финальный проект по CSS: лендинг с навигацией, hero, карточками, футером',
+      ]},
+      { label: 'Неделя 8 — продвинутый CSS', tasks: [
+        'Изучи CSS-переменные: --variable, :root, применение в теме',
+        'Изучи псевдоклассы: :hover, :focus, :active, :nth-child, :not',
+        'Изучи псевдоэлементы: ::before, ::after — декоративные элементы',
+        'Изучи transitions: transition-property, duration, timing-function',
+        'Изучи animations: @keyframes, animation-name, duration, iteration-count',
+        'Добавь hover-эффекты и плавные переходы в свой лендинг',
+        'Проверь лендинг в Chrome DevTools на мобильном — исправь баги',
+      ]},
+    ]
+  },
+  {
+    id: 'git',
+    title: 'Git и инструменты разработчика',
+    color: '#374151',
+    weeks: '2 нед. (параллельно)',
+    weeks_data: [
+      { label: 'Неделя 6–7 — Git базовый', tasks: [
+        'Установи Git, настрой имя и email: git config --global',
+        'Изучи: git init, git status, git add, git commit -m',
+        'Изучи: git log, git diff, .gitignore файл',
+        'Зарегистрируйся на GitHub, создай первый репозиторий',
+        'Загрузи свой HTML-проект на GitHub: git remote add, git push',
+        'Изучи ветки: git branch, git checkout, git merge',
+        'Изучи: git clone, git pull — работа с удалённым репозиторием',
+      ]},
+      { label: 'Неделя 7–8 — GitHub и DevTools', tasks: [
+        'Сделай первый Pull Request в своём репозитории (из ветки в main)',
+        'Изучи GitHub Pages — задеплой свой лендинг бесплатно',
+        'Изучи Chrome DevTools: Elements, Styles, Console вкладки',
+        'Изучи DevTools: Network вкладка — что грузится на странице',
+        'Изучи DevTools: адаптивный режим (Ctrl+Shift+M) для мобильных',
+        'Изучи npm: что такое Node.js, npm install, package.json',
+        'Настрой eslint и prettier в VS Code для авто-форматирования кода',
+      ]},
+    ]
+  },
+  {
+    id: 'js',
+    title: 'JavaScript — язык программирования',
+    color: '#ca8a04',
+    weeks: '8–12 нед.',
+    weeks_data: [
+      { label: 'Неделя 9–10 — основы JS', tasks: [
+        'Изучи переменные: var, let, const — отличия и когда что использовать',
+        'Изучи типы данных: string, number, boolean, null, undefined, object',
+        'Изучи операторы: арифметические, сравнения, логические, тернарный',
+        'Изучи условия: if/else, switch, тернарный оператор ?:',
+        'Изучи циклы: for, while, do-while, for...of, for...in',
+        'Изучи функции: function declaration, function expression, стрелочные функции',
+        'Практика: напиши калькулятор — сложение, вычитание, умножение, деление',
+      ]},
+      { label: 'Неделя 11 — массивы и объекты', tasks: [
+        'Изучи массивы: создание, индексы, length, push, pop, shift, unshift',
+        'Изучи методы массивов: map, filter, reduce, find, some, every, forEach',
+        'Изучи объекты: создание, свойства, методы, вложенные объекты',
+        'Изучи деструктуризацию: массивов и объектов',
+        'Изучи spread оператор (...) и rest параметры',
+        'Изучи шаблонные строки: `Hello, ${name}!`',
+        'Практика: напиши список задач — добавление, удаление, фильтрация',
+      ]},
+      { label: 'Неделя 12 — DOM и события', tasks: [
+        'Изучи DOM: querySelector, querySelectorAll, getElementById',
+        'Изучи изменение DOM: innerHTML, textContent, setAttribute, classList',
+        'Изучи создание элементов: createElement, appendChild, remove',
+        'Изучи события: addEventListener, event.target, preventDefault',
+        'Изучи события клавиатуры, мыши, форм: click, input, submit, keydown',
+        'Практика: сделай интерактивный TODO-лист с добавлением и удалением',
+        'Практика: форма с JS-валидацией (проверка email, пустых полей)',
+      ]},
+      { label: 'Неделя 13 — асинхронный JS', tasks: [
+        'Изучи setTimeout, setInterval — таймеры и их очистка',
+        'Изучи Promises: then, catch, finally, Promise.all',
+        'Изучи async/await — современный способ работы с промисами',
+        'Изучи fetch API: получение данных из API, обработка JSON',
+        'Практика: запроси данные из https://jsonplaceholder.typicode.com и выведи',
+        'Изучи обработку ошибок: try/catch, отображение ошибок пользователю',
+        'Практика: приложение "Погода" — запрос к Open-Meteo API + отображение',
+      ]},
+      { label: 'Неделя 14 — модули и ES6+', tasks: [
+        'Изучи ES6 модули: import, export, default export',
+        'Изучи классы: class, constructor, extends, super, методы',
+        'Изучи localStorage: setItem, getItem, removeItem — сохранение данных',
+        'Изучи Map и Set — альтернативы объектам и массивам',
+        'Изучи опциональную цепочку ?. и оператор нулевого слияния ??',
+        'Рефактор TODO-листа: добавь localStorage, раздели на модули',
+        'Практика: небольшая игра — угадай число, крестики-нолики или виселица',
+      ]},
+    ]
+  },
+  {
+    id: 'react',
+    title: 'React — библиотека для UI',
+    color: '#0ea5e9',
+    weeks: '8–10 нед.',
+    weeks_data: [
+      { label: 'Неделя 15–16 — React основы', tasks: [
+        'Создай проект: npm create vite@latest my-app -- --template react',
+        'Изучи JSX: как писать HTML в JS, выражения {}, условный рендеринг',
+        'Изучи компоненты: функциональные компоненты, экспорт/импорт',
+        'Изучи props: передача данных вниз, defaultProps, PropsTypes',
+        'Практика: компонент Card с props: заголовок, описание, картинка',
+        'Изучи useState: состояние, обновление, ре-рендер компонента',
+        'Практика: счётчик с кнопками + и -, форма с controlled inputs',
+      ]},
+      { label: 'Неделя 17 — хуки', tasks: [
+        'Изучи useEffect: побочные эффекты, массив зависимостей, cleanup',
+        'Практика: загрузка данных из API при монтировании через useEffect',
+        'Изучи useContext: создание контекста, Provider, Consumer, useContext',
+        'Изучи useRef: ссылки на DOM-элементы и хранение значений без ре-рендера',
+        'Изучи useMemo и useCallback: оптимизация тяжёлых вычислений',
+        'Практика: тема (тёмная/светлая) через useContext в нескольких компонентах',
+        'Практика: поиск с debounce через useEffect + useRef',
+      ]},
+      { label: 'Неделя 18 — React Router', tasks: [
+        'Установи React Router: npm install react-router-dom',
+        'Изучи BrowserRouter, Routes, Route, Link, NavLink',
+        'Изучи динамические маршруты: /user/:id, useParams хук',
+        'Изучи программную навигацию: useNavigate, redirect',
+        'Изучи Outlet для вложенных маршрутов, Layout компоненты',
+        'Практика: многостраничное приложение — Главная, Каталог, Детали, О нас',
+        'Добавь 404-страницу и защищённые маршруты (если не авторизован — редирект)',
+      ]},
+      { label: 'Неделя 19 — работа с данными', tasks: [
+        'Изучи подъём состояния вверх — передача state и обработчиков через props',
+        'Установи и изучи React Query (TanStack): useQuery, useMutation',
+        'Практика: список постов через useQuery с loading/error состояниями',
+        'Изучи Zustand как простой глобальный стор: create, useStore',
+        'Практика: корзина магазина через Zustand — добавить, удалить, счётчик',
+        'Изучи работу с формами: контролируемые и неконтролируемые компоненты',
+        'Установи React Hook Form: register, handleSubmit, errors, validation',
+      ]},
+      { label: 'Неделя 20 — финальный проект React', tasks: [
+        'Придумай и спланируй финальный React-проект (реальное приложение)',
+        'Создай репозиторий, настрой структуру папок: pages, components, hooks',
+        'Реализуй главную страницу с данными из публичного API',
+        'Реализуй детальную страницу с React Router и useParams',
+        'Реализуй поиск, фильтрацию или пагинацию — на выбор',
+        'Задеплой на Vercel: vercel.com — бесплатный хостинг за 5 минут',
+        'Напиши README: что за проект, как запустить, скриншоты',
+      ]},
+    ]
+  },
+  {
+    id: 'ts',
+    title: 'TypeScript — типизация',
+    color: '#1d4ed8',
+    weeks: '4–5 нед.',
+    weeks_data: [
+      { label: 'Неделя 21–22 — основы TypeScript', tasks: [
+        'Установи TS: npm create vite@latest -- --template react-ts',
+        'Изучи базовые типы: string, number, boolean, null, undefined, any, unknown',
+        'Изучи массивы и кортежи: string[], [string, number], Array<T>',
+        'Изучи интерфейсы: interface User { name: string; age: number }',
+        'Изучи type aliases и отличие от interface: type vs interface',
+        'Изучи union типы (string | number) и intersection (&)',
+        'Добавь типы в свой React-проект: пропишу типы для props, useState',
+      ]},
+      { label: 'Неделя 23 — продвинутый TS', tasks: [
+        'Изучи generics: function identity<T>(arg: T): T — основы',
+        'Изучи enum: enum Direction { Up, Down, Left, Right }',
+        'Изучи utility types: Partial<T>, Required<T>, Pick<T,K>, Omit<T,K>',
+        'Изучи readonly, Record<K,V>, ReturnType<T>',
+        'Изучи типизацию событий React: React.ChangeEvent, React.MouseEvent',
+        'Изучи типизацию fetch/API ответов — интерфейс для данных',
+        'Перепиши один из прошлых проектов на TypeScript полностью',
+      ]},
+    ]
+  },
+  {
+    id: 'eco',
+    title: 'Экосистема и продакшен-практики',
+    color: '#059669',
+    weeks: '4–5 нед.',
+    weeks_data: [
+      { label: 'Неделя 24–25 — инструменты сборки', tasks: [
+        'Изучи Vite глубже: конфиг, aliases (@/), переменные окружения .env',
+        'Изучи Tailwind CSS: установка, утилитарный подход, кастомизация',
+        'Практика: пересверстай компонент карточки на Tailwind — сравни с CSS',
+        'Изучи CSS Modules: module.css, styles.btn — изоляция стилей',
+        'Изучи lint инструменты: eslint конфигурация, husky pre-commit хуки',
+        'Изучи prettier — авто-форматирование при сохранении файла',
+        'Изучи основы Webpack: зачем он нужен, что делает под капотом',
+      ]},
+      { label: 'Неделя 26 — тестирование', tasks: [
+        'Изучи зачем тестировать: unit, integration, e2e — отличия',
+        'Установи Vitest: npm install vitest — быстрый тест-раннер для Vite',
+        'Напиши первый unit-тест: функция сложения, проверка результата',
+        'Установи React Testing Library: render, screen, fireEvent',
+        'Напиши тест для React компонента: рендер + клик кнопки + проверка',
+        'Изучи моки (mocks): vi.mock, перехват API запросов в тестах',
+        'Напиши 3 теста для своего React-проекта — добавь в GitHub',
+      ]},
+      { label: 'Неделя 27 — производительность и SEO', tasks: [
+        'Изучи React.memo, useMemo, useCallback — когда реально нужны',
+        'Изучи lazy loading: React.lazy, Suspense для компонентов и роутов',
+        'Изучи code splitting — как Vite разбивает бандл на чанки',
+        'Запусти Lighthouse в DevTools — разбери метрики LCP, FID, CLS',
+        'Оптимизируй изображения: WebP, lazy loading img, правильные размеры',
+        'Изучи основы Next.js: зачем нужен SSR/SSG, роутинг через файлы',
+        'Создай минимальный Next.js проект: npx create-next-app@latest',
+      ]},
+    ]
+  },
+  {
+    id: 'portfolio',
+    title: 'Портфолио и финальные проекты',
+    color: '#d97706',
+    weeks: '4–6 нед.',
+    weeks_data: [
+      { label: 'Неделя 28–29 — портфолио сайт', tasks: [
+        'Спланируй свой portfolio-сайт: секции, цвета, контент, проекты',
+        'Реализуй Hero-секцию: имя, должность, краткое описание, кнопки',
+        'Реализуй секцию навыков: иконки или теги HTML/CSS/JS/React',
+        'Реализуй секцию проектов: карточки с описанием, скриншотами, ссылками',
+        'Реализуй секцию контактов: форма или ссылки на соцсети',
+        'Сделай сайт полностью адаптивным: мобильное меню, grid на телефоне',
+        'Задеплой на Vercel или GitHub Pages — получи красивый URL',
+      ]},
+      { label: 'Неделя 30 — доработка проектов', tasks: [
+        'Выбери 2 старых проекта — доработай: UI, типы, тесты, README',
+        'Добавь скриншоты и описание в README каждого проекта на GitHub',
+        'Создай 1 новый pet-проект: клон реального приложения (Trello, Notion, etc.)',
+        'Проверь все деплои — рабочие ли ссылки, нет ли ошибок в консоли',
+        'Попроси знакомых протестировать сайт на телефоне — собери фидбэк',
+        'Заполни GitHub профиль: аватар, bio, закреплённые репозитории, README',
+        'Сделай contribution graph зелёным: коммить каждый день хоть что-то',
+      ]},
+    ]
+  },
+  {
+    id: 'job',
+    title: 'Поиск первой работы',
+    color: '#dc2626',
+    weeks: '4–8 нед.',
+    weeks_data: [
+      { label: 'Неделя 31–32 — подготовка', tasks: [
+        'Составь резюме: опыт (учёба, пет-проекты), навыки, контакты, GitHub',
+        'Создай профиль на LinkedIn: фото, summary, навыки, проекты',
+        'Зарегистрируйся на hh.ru и djinni.co — настрой оповещения о вакансиях',
+        'Изучи вопросы на JS-интервью: typeof, == vs ===, hoisting, closure',
+        'Изучи вопросы на React-интервью: Virtual DOM, reconciliation, хуки',
+        'Решай LeetCode Easy: Two Sum, Palindrome, Reverse String — 2 в день',
+        'Изучи вопросы по CSS: specificity, flex vs grid, position, BEM',
+      ]},
+      { label: 'Неделя 33–34 — активный поиск', tasks: [
+        'Отправляй 5–10 откликов в день — без этого ничего не произойдёт',
+        'Пиши персонализированные сопроводительные письма — не шаблонные',
+        'Проходи бесплатные тестовые задания — отличная практика и фидбэк',
+        'Запишись на mock-интервью с другими разработчиками (pramp.com)',
+        'После каждого отказа — анализируй и улучшай пробел в знаниях',
+        'Вступи в Telegram-группы для джунов — нетворкинг и взаимопомощь',
+        'Продолжай учиться пока ищешь: один новый топик в неделю',
+      ]},
+    ]
+  },
+];
+
+function getStorage() {
+  try { return JSON.parse(localStorage.getItem('fe_tracker') || '{}'); } catch { return {}; }
+}
+function setStorage(data) {
+  try { localStorage.setItem('fe_tracker', JSON.stringify(data)); } catch {}
+}
+
+function taskId(phaseId, weekIdx, taskIdx) {
+  return `${phaseId}_w${weekIdx}_t${taskIdx}`;
+}
+
+function countTasks() {
+  let total = 0, done = 0;
+  DATA.forEach(p => p.weeks_data.forEach(w => w.tasks.forEach(() => total++)));
+  const storage = getStorage();
+  Object.values(storage).forEach(v => { if (v) done++; });
+  return { total, done };
+}
+
+function updateProgress() {
+  const { total, done } = countTasks();
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('main-bar').style.width = pct + '%';
+  document.getElementById('main-count').textContent = `${done} / ${total} задач`;
+}
+
+function toggleTask(el, id) {
+  const storage = getStorage();
+  storage[id] = !storage[id];
+  setStorage(storage);
+  el.classList.toggle('done', !!storage[id]);
+  updateProgress();
+}
+
+function resetAll() {
+  if (!confirm('Сбросить весь прогресс?')) return;
+  setStorage({});
+  document.querySelectorAll('.task-row.done').forEach(el => el.classList.remove('done'));
+  updateProgress();
+}
+
+function buildPhases() {
+  const storage = getStorage();
+  const container = document.getElementById('phases');
+  DATA.forEach(phase => {
+    const phaseEl = document.createElement('div');
+    phaseEl.className = 'phase';
+    phaseEl.innerHTML = `
+      <div class="phase-header" onclick="this.parentElement.classList.toggle('collapsed')">
+        <span class="phase-dot" style="background:${phase.color}"></span>
+        <span class="phase-title">${phase.title}</span>
+        <span class="phase-meta">${phase.weeks}</span>
+        <span class="phase-toggle">▼</span>
+      </div>
+      <div class="phase-body"></div>
+    `;
+    const body = phaseEl.querySelector('.phase-body');
+    phase.weeks_data.forEach((week, wIdx) => {
+      const weekEl = document.createElement('div');
+      weekEl.className = 'week-group';
+      weekEl.innerHTML = `<div class="week-label-row">${week.label}</div>`;
+      week.tasks.forEach((task, tIdx) => {
+        const id = taskId(phase.id, wIdx, tIdx);
+        const isDone = !!storage[id];
+        const row = document.createElement('div');
+        row.className = 'task-row' + (isDone ? ' done' : '');
+        row.innerHTML = `
+          <div class="task-check">
+            <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+              <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="task-content">
+            <div class="task-day">День ${wIdx * 7 + tIdx + 1 + phase.weeks_data.slice(0, wIdx).length * 0}</div>
+            <div class="task-text">${task}</div>
+          </div>
+        `;
+        row.addEventListener('click', () => toggleTask(row, id));
+        weekEl.appendChild(row);
+      });
+      body.appendChild(weekEl);
+    });
+    container.appendChild(phaseEl);
+  });
+  updateProgress();
+}
+
+buildPhases();
+</script>
+</body>
+</html>
